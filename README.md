@@ -202,10 +202,13 @@ pi install npm:pi-strata
 Then launch Strata
 
 ```
-strata launch
+strata
 ```
 
-And then after launch Pi under the directory of interest
+The first time to may take quite a while to setup.  The subsequent
+times it will take less time but still make sure to wait that Strata
+is completely launched.  Then after launch Pi under the directory of
+interest
 
 ```
 pi

@@ -202,7 +202,7 @@ pi install npm:pi-strata
 Then launch Strata
 
 ```
-strata
+strata launch
 ```
 
 The first time to may take quite a while to setup.  The subsequent

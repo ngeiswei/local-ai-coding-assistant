@@ -2,19 +2,21 @@
 
 ## Overview
 
-The current plan is to combine [Ollama](https://ollama.com) with
-[Pi](https://pi.dev/).
+The proposition is to combine [Pi](https://pi.dev) with
+[Ollama](https://ollama.com) or
+[Strata](https://github.com/Niko1221/Strata).
 
 ## Warnings
 
 It is recommended to run this in a docker container because Pi have
-access to write actions.  Alternatively, you can also use the
-[Permission System](#install-permission-system).
+read and write accesses to your files.  Alternatively, you can also
+use the [Permission System](#install-permission-system) or
+[Sandbox](https://pi.dev/packages/pi-sandbox).
 
 ## Prerequsites
 
-Actually install commands are given, but you should check if they are
-up to date before running them.
+You may want to check if the given installation commands below are up
+to date before running them.
 
 1. Install [Node.js](https://nodejs.org).  It is highly recommended to
    use [NVM](https://www.nvmnode.com/).  The command should be
@@ -25,6 +27,11 @@ up to date before running them.
 2. Install [Ollama](https://ollama.com/). The command should be
    ```bash
    curl -fsSL https://ollama.com/install.sh | sh
+   ```
+3. Optionally install [Strata](https://github.com/Niko1221/Strata).
+   The command should be
+   ```bash
+   curl -fsSL --connect-timeout 15 --max-time 120 https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh && sh install.sh
    ```
 
 ## Usage
@@ -90,6 +97,10 @@ configure `.pi/agent/auth.json` as such
 }
 ```
 
+### Connect to Strata
+
+See the Pi Strata extension below.
+
 ### Extensions
 
 Pi offers vast collection of [extensions](https://pi.dev/packages).
@@ -119,6 +130,13 @@ Extensions I find useful are:
 - [pi-sandbox](https://pi.dev/packages/pi-sandbox)
 - [pi-permission-system](https://pi.dev/packages/pi-permission-system),
   see below for more information about its installation.
+- [pi-strata](https://pi.dev/packages/pi-strata)
+
+#### Install Sandbox
+
+```bash
+pi install npm:pi-sandbox
+```
 
 #### Install permission system
 
@@ -175,6 +193,40 @@ in `.pi/agent/pi-permissions.jsonc`.
 
 Feel free to modify the permissions as you see fit.
 
+#### Install Pi Strata
+
+```bash
+pi install npm:pi-strata
+```
+
+Then launch Strata
+
+```
+strata launch
+```
+
+And then after launch Pi under the directory of interest
+
+```
+pi
+```
+
+Then inside Pi, type the command
+
+```
+/login
+```
+
+Select `Sign in with an API key` (even though you do not need any),
+then in a long list of provider select `Strata`, then press enter
+twice to keep the default endpoint and API key.
+
+After that your Strata model should be available with
+
+```
+/model
+```
+
 ## Use Pi as MCP client
 
 You can easily connect to MCP servers with Pi.
@@ -219,6 +271,12 @@ To connect to Blender follow the instructions provided [here](https://www.blende
 
 where `BLENDER_MCP_SERVER_PATH` is the absolute path where
 `blender_mcp` has been built.
+
+## Emacs Integration
+
+The terminal interface of Pi is fine but for a tigher integration with
+my developing environment, I use [Pilish](https://pilish.dev/) mode
+for Emacs.
 
 ## Troubleshooting
 

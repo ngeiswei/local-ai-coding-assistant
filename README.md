@@ -88,7 +88,7 @@ Once under Pi, you should be able to select such model(s) with the
 Note that if you have an account to a vendor it is often enough to
 configure `.pi/agent/auth.json` as such
 
-```
+```json
 {
   "VENDOR": {
     "type": "api_key",
@@ -257,7 +257,7 @@ To connect to Blender follow the instructions provided [here](https://www.blende
 2. Build the [Blender MCP Server](https://projects.blender.org/lab/blender_mcp).
 3. Under the project folder you wish to connect Pi to Blender, add the following file `MY_PROJECT/.pi/mcp.json` with content
 
-```
+```json
 {
   "mcpServers": {
     "blender": {
@@ -274,6 +274,35 @@ To connect to Blender follow the instructions provided [here](https://www.blende
 
 where `BLENDER_MCP_SERVER_PATH` is the absolute path where
 `blender_mcp` has been built.
+
+### Connect to Inkscape's MCP server
+
+Add the following file `MY_PROJECT/.pi/mcp.json` with content
+
+```json
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "inkscape": {
+      "command": "UVX_PATH/uvx",
+      "args": ["inkscape_mcp"],
+      "env": {
+        "INKSCAPE_BIN": "/usr/bin/inkscape"
+      },
+      "description": "Drive Inkscape: edit/inspect/export SVG headlessly via the Inkscape CLI, or live-edit the document open in a running Inkscape window over D-Bus."
+    }
+  }
+}
+```
+
+where `UVX_PATH` is the absolute path where `uvx` is installed.
+
+If it does not work you may need to install `libgirepository-2.0-dev`,
+on debian:
+
+```bash
+sudo apt install libgirepository-2.0-dev
+```
 
 ## Emacs Integration
 
